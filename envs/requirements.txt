@@ -1,0 +1,17 @@
+einops
+omegaconf
+hydra-core
+rich
+loguru
+wandb
+tensorboard
+trimesh
+plyfile
+natsort
+imageio-ffmpeg
+opencv-python-headless
+ipykernel
+jupyterlab
+pytest
+ruff
+black

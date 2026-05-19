@@ -1,0 +1,43 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE}
+        USERNAME: ${USERNAME}
+        USER_UID: ${USER_UID}
+        USER_GID: ${USER_GID}
+        CONTAINER_WORKSPACE_DIR: ${CONTAINER_WORKSPACE_DIR}
+        INSTALL_ROS: ${INSTALL_ROS}
+        ROS_DISTRO: ${ROS_DISTRO}
+        NODE_MAJOR: ${NODE_MAJOR:-22}
+
+    image: ${ADAPTED_IMAGE}
+    container_name: ${CONTAINER_NAME}
+
+    network_mode: host
+    ipc: host
+    privileged: true
+    gpus: all
+    stdin_open: true
+    tty: true
+
+    working_dir: ${CONTAINER_WORKSPACE_DIR}
+
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /home/${USERNAME}/.Xauthority
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_DRIVER_CAPABILITIES: all
+      ROS_DISTRO: ${ROS_DISTRO}
+      ROS_WS: ${ROS_WS}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID}
+      CUDA_ROOT: ${CUDA_ROOT}
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY_PATH}:/home/${USERNAME}/.Xauthority:ro
+      - ${HOST_GITCONFIG_PATH}:/home/${USERNAME}/.gitconfig:ro
+      - ${HOST_WORKSPACE_DIR}:${CONTAINER_WORKSPACE_DIR}:rw
+      - ${HOST_DATASETS_DIR}:${CONTAINER_DATASETS_DIR}:rw

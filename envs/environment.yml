@@ -1,0 +1,21 @@
+name: ai3d
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - matplotlib
+  - pillow
+  - imageio
+  - scikit-image
+  - scikit-learn
+  - pyyaml
+  - tqdm
+  - opencv
+  - open3d
+variables:
+  PYTHONNOUSERSITE: "1"
