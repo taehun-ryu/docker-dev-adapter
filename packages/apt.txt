@@ -1,0 +1,4 @@
+# Extra apt packages, one per line.
+# Example:
+# ffmpeg
+# libgl1

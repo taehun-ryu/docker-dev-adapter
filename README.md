@@ -21,6 +21,8 @@ docker adapter repo  https://github.com/tarhun-ryu/docker-dev-adapter
 
 ```text
 env.local/<project>.env      프로젝트별/기기별 설정
+packages/apt.txt            apt 패키지
+packages/ros.txt            ROS 패키지
 envs/environment.yml         conda env
 envs/requirements.txt        pip requirements
 ```
@@ -32,6 +34,8 @@ BASE_IMAGE=<BASE_IMAGE>
 HOST_WORKSPACE_DIR=<HOST_CODE_DIR>
 HOST_DATASETS_DIR=<HOST_DATASETS_DIR>
 HOST_GITCONFIG_PATH=<HOST_GITCONFIG_PATH>
+INSTALL_CERES=auto
+INSTALL_PANGOLIN=auto
 ```
 
 `env.local/<project>.env`에는 host 경로와 container 경로를 구분하는 주석이 함께 생성됩니다.
@@ -53,7 +57,7 @@ cd docker-dev-adapter
 ./scripts/init_env.sh osrf/ros:humble-desktop ../corner2tag
 ```
 
-`BASE_IMAGE`를 생략하면 `ubuntu:22.04`를 사용합니다.
+`BASE_IMAGE`를 생략하면 `nvidia/cuda:12.4.1-cudnn-devel-ubuntu22.04`를 사용합니다.
 
 결과:
 
@@ -148,9 +152,10 @@ codex --version
 컨테이너 안에서 새 패키지를 테스트한 뒤, 재현이 필요하면 아래 파일에 반영합니다.
 
 ```text
+apt 패키지    -> packages/apt.txt
+ROS 패키지    -> packages/ros.txt
 conda 패키지  -> envs/environment.yml
 pip 패키지    -> envs/requirements.txt
-apt 패키지    -> Dockerfile
 ```
 
 그다음:

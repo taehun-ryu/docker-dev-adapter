@@ -1,0 +1,7 @@
+# Extra ROS packages, one per line.
+# You may use short names such as:
+# tf-transformations
+# image-transport
+#
+# Or full apt package names such as:
+# ros-humble-rviz2
