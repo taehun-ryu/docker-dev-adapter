@@ -1,5 +1,7 @@
 # Docker Dev Adapter
 
+> ⚠️ 개인 개발환경에 맞춰 만든 Docker adapter입니다. 구조나 스크립트는 참고할 수 있지만, 다른 환경에서 그대로 사용하는 것은 추천하지 않습니다.
+
 외부 Docker image 위에 개인 개발환경을 얹고, host의 코드 repo를 컨테이너에 mount해서 작업합니다.
 
 예시 기준:
